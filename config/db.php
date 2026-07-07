@@ -29,12 +29,20 @@ try {
         `id` INT AUTO_INCREMENT PRIMARY KEY,
         `nama` VARCHAR(100) NOT NULL,
         `spesies` VARCHAR(100) NOT NULL,
+        `kandang` VARCHAR(10) NOT NULL DEFAULT '',
         `umur` INT NOT NULL,
         `deskripsi` TEXT,
         `foto` VARCHAR(255) NOT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     $pdo->exec($createAnimalsTable);
+
+    // Migration: if the `animals` table already existed before the kandang
+    // (cage code) feature was added, make sure the column is added now.
+    $colCheck = $pdo->query("SHOW COLUMNS FROM `animals` LIKE 'kandang'");
+    if ($colCheck->rowCount() === 0) {
+        $pdo->exec("ALTER TABLE `animals` ADD COLUMN `kandang` VARCHAR(10) NOT NULL DEFAULT '' AFTER `spesies`");
+    }
 
     // Seed default admin user if not exists
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM `users` WHERE `username` = 'admin'");
@@ -61,6 +69,7 @@ try {
             [
                 'nama' => 'Boni',
                 'spesies' => 'Gajah Sumatera',
+                'kandang' => 'G1',
                 'umur' => 12,
                 'deskripsi' => 'Boni adalah seekor gajah Sumatera jantan yang sangat ramah dan cerdas. Ia menyukai buah semangka dan pisang segar.',
                 'foto' => 'gajah.png'
@@ -68,6 +77,7 @@ try {
             [
                 'nama' => 'Rocky',
                 'spesies' => 'Singa Afrika',
+                'kandang' => 'S1',
                 'umur' => 8,
                 'deskripsi' => 'Rocky adalah singa jantan perkasa yang bertindak sebagai pemimpin kawanan. Memiliki sifat protektif dan berwibawa.',
                 'foto' => 'singa.png'
@@ -75,13 +85,14 @@ try {
             [
                 'nama' => 'Kiki',
                 'spesies' => 'Jerapah',
+                'kandang' => 'J1',
                 'umur' => 5,
                 'deskripsi' => 'Kiki adalah jerapah betina yang lincah dan berleher jenjang yang sangat disukai pengunjung anak-anak karena suka memakan daun dari tangan.',
                 'foto' => 'jerapah.png'
             ]
         ];
 
-        $stmtSeedAnim = $pdo->prepare("INSERT INTO `animals` (`nama`, `spesies`, `umur`, `deskripsi`, `foto`) VALUES (:nama, :spesies, :umur, :deskripsi, :foto)");
+        $stmtSeedAnim = $pdo->prepare("INSERT INTO `animals` (`nama`, `spesies`, `kandang`, `umur`, `deskripsi`, `foto`) VALUES (:nama, :spesies, :kandang, :umur, :deskripsi, :foto)");
         foreach ($seedAnimals as $sa) {
             $stmtSeedAnim->execute($sa);
         }

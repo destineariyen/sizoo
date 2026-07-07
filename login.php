@@ -10,6 +10,13 @@ if (isset($_SESSION['user_id'])) {
 
 $error = '';
 
+// If the user was redirected here from a protected page (tried to access
+// the dashboard / tambah-hewan / etc. without logging in first), show why.
+if (isset($_SESSION['flash_error'])) {
+    $error = $_SESSION['flash_error'];
+    unset($_SESSION['flash_error']);
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = isset($_POST['username']) ? trim($_POST['username']) : '';
     $password = isset($_POST['password']) ? trim($_POST['password']) : '';

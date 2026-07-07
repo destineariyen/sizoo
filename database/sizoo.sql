@@ -1,7 +1,4 @@
 -- Create Database if not exists
-CREATE DATABASE IF NOT EXISTS `sizoo_db`;
-USE `sizoo_db`;
-
 -- Table structure for table `users`
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -16,13 +13,18 @@ CREATE TABLE IF NOT EXISTS `animals` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `nama` VARCHAR(100) NOT NULL,
   `spesies` VARCHAR(100) NOT NULL,
+  `kandang` VARCHAR(10) NOT NULL DEFAULT '',
   `umur` INT NOT NULL,
   `deskripsi` TEXT,
   `foto` VARCHAR(255) NOT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Seed default admin and petugas users
+-- Migration helper: run this line only if you already have an older `animals`
+-- table (created before the `kandang` / cage-code feature was added).
+-- Requires MySQL 8.0.29+ for the IF NOT EXISTS clause.
+-- ALTER TABLE `animals` ADD COLUMN IF NOT EXISTS `kandang` VARCHAR(10) NOT NULL DEFAULT '' AFTER `spesies`;
+
 -- admin / admin123
 -- petugas / petugas123
 INSERT INTO `users` (`username`, `password`, `role`)

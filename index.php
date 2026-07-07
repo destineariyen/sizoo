@@ -16,11 +16,7 @@ try {
     $stmtSpeciesCount = $pdo->query("SELECT COUNT(DISTINCT spesies) AS total FROM animals");
     $totalCategories = $stmtSpeciesCount->fetch()['total'];
 
-    // 3. Total Users
-    $stmtUsers = $pdo->query("SELECT COUNT(*) AS total FROM users");
-    $totalUsers = $stmtUsers->fetch()['total'];
-
-    // 4. Fetch dynamic data for species population chart
+    // 3. Fetch dynamic data for species population chart
     $stmtChart = $pdo->query("SELECT spesies, COUNT(*) AS jumlah FROM animals GROUP BY spesies ORDER BY jumlah DESC");
     $chartRows = $stmtChart->fetchAll();
 
@@ -38,7 +34,6 @@ try {
 } catch (PDOException $e) {
     $totalAnimals = 0;
     $totalCategories = 0;
-    $totalUsers = 0;
     $chartLabels = [];
     $chartData = [];
     $recentAnimals = [];
@@ -113,48 +108,15 @@ try {
                 <?php echo $totalAnimals; ?>
             </div>
         </div>
-        <div class="stats-icon blue">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z" />
-                <path d="M17 10h1a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1M6 10H5a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3h1" />
-                <path d="M7 22v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" />
-            </svg>
-        </div>
     </div>
 
     <!-- Card: Total Categories -->
     <div class="stats-card">
         <div class="stats-info">
-            <h4>Total Kategori</h4>
+            <h4>Total Kategori Hewan</h4>
             <div class="stats-number">
                 <?php echo $totalCategories; ?>
             </div>
-        </div>
-        <div class="stats-icon green">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-            </svg>
-        </div>
-    </div>
-
-    <!-- Card: Total Users -->
-    <div class="stats-card">
-        <div class="stats-info">
-            <h4>Total Pengguna</h4>
-            <div class="stats-number">
-                <?php echo $totalUsers; ?>
-            </div>
-        </div>
-        <div class="stats-icon orange">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
         </div>
     </div>
 </div>
@@ -224,23 +186,19 @@ try {
 </div>
 
 <?php
-// ============================================================
-// Data dummy Testimoni Pengunjung
-// (Bisa diganti dengan query ke tabel `testimonials` bila ada)
-// ============================================================
+
+// Testimoni Pengunjung
 $testimonials = [
-    ['nama' => 'Rina Kartika', 'komentar' => 'Kebun binatangnya bersih dan hewannya lengkap! Anak-anak saya senang sekali.', 'rating' => 5, 'warna' => '#1B9C85'],
-    ['nama' => 'Budi Santoso', 'komentar' => 'Pelayanan ramah, kandang tertata rapi. Recommended untuk liburan keluarga.', 'rating' => 5, 'warna' => '#FF8C42'],
-    ['nama' => 'Siti Aminah', 'komentar' => 'Suka banget area gajah dan jerapahnya, edukatif buat anak-anak.', 'rating' => 4, 'warna' => '#1F2A44'],
-    ['nama' => 'Andi Wijaya', 'komentar' => 'Harga tiket sepadan dengan fasilitas. Toilet dan area istirahat juga bersih.', 'rating' => 5, 'warna' => '#3B82F6'],
-    ['nama' => 'Maya Putri', 'komentar' => 'Petugasnya informatif, banyak papan info soal konservasi hewan.', 'rating' => 4, 'warna' => '#EF4444'],
+    ['nama' => 'Destine Ariyen', 'komentar' => 'Kebun binatangnya bersih dan hewannya lengkap! Anak-anak saya senang sekali', 'rating' => 5, 'warna' => '#1B9C85'],
+    ['nama' => 'Nurfadhilah Natsir', 'komentar' => 'Pelayanan ramah, kandang tertata rapi. Recommended untuk liburan keluarga', 'rating' => 5, 'warna' => '#FF8C42'],
+    ['nama' => 'Eka Herlina', 'komentar' => 'Suka banget area gajah dan jerapahnya, edukatif buat anak-anak', 'rating' => 4, 'warna' => '#1F2A44'],
+    ['nama' => 'Pratiwi Utami', 'komentar' => 'Harga tiket sepadan dengan fasilitas. Toilet dan area istirahat juga bersih', 'rating' => 5, 'warna' => '#3B82F6'],
+    ['nama' => 'Islamul Tahta', 'komentar' => 'Petugasnya informatif, banyak papan info soal konservasi hewan', 'rating' => 4, 'warna' => '#EF4444'],
+    ['nama' => 'Nurindy Azisyah', 'komentar' => 'petugasnya ramah dan hewannya lucu lucu', 'rating' => 5, 'warna' => '#EF4444'],
 ];
 
-// ============================================================
-// Data dummy Berita Hewan Terbaru
-// (Bisa diganti dengan query ke tabel `news` bila ada; gambar
-//  memakai foto yang sudah ada di assets/images sebagai contoh)
-// ============================================================
+
+// Berita Hewan Terbaru
 $newsList = [
     [
         'judul' => 'Kelahiran Bayi Gajah Sumatera di Kebun Binatang',
